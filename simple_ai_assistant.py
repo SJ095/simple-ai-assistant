@@ -14,6 +14,12 @@ client = OpenAI(
 
 #  array to store the conversation history between the user and the assistant
 messages=[] 
+messages.append(
+    {
+        "role": "system", 
+        "content": "You are a helpful assistant that answers questions within 10 words always."
+    }
+)
 
 # here it tells that model is used for generating the response to the user prompt "Hello LLM. and the response is stored in the variable response"
 while True:
