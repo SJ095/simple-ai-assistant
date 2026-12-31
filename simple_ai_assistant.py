@@ -12,6 +12,9 @@ client = OpenAI(
     api_key=os.getenv("API_KEY")
 )
 
+#  array to store the conversation history between the user and the assistant
+messages=[] 
+
 # here it tells that model is used for generating the response to the user prompt "Hello LLM. and the response is stored in the variable response"
 while True:
     user_input = input("\nYou:")
@@ -20,15 +23,14 @@ while True:
         print("Exiting the chat. Goodbye!")
         break
 
+    messages.append({"role": "user", "content": user_input})
+    
     response = client.chat.completions.create(
         model=os.getenv("MODEL"),
-        messages=[
-            # role -> who is speaking, content -> what is being said
-            # when LLM sends reponse then role is assistant and content is the response from the LLM
-            {"role": "user", "content": user_input}
-        ]
+        messages=messages
     )
-    print("Response from the LLM:")
+
+    messages.append({"role": "assistant", "content": response.choices[0].message.content})
+
     print("Assistant:" + response.choices[0].message.content)
-    print("Role: " + response.choices[0].message.role)
-# ollama sends response in json and openAi client converst it to python object with name ChatCompletion
+# ollama sends response in json and openAi client converts it to python object with name ChatCompletion
